@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.control.cell.PropertyValueFactory?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox spacing="15.0" stylesheets="@css/style.css"
+      xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="main.java.controller.TagihanTableController">
+   <padding>
+      <Insets bottom="10.0" left="10.0" right="10.0" top="10.0"/>
+   </padding>
+   <children>
+      <!-- 1. Form Layout Area -->
+      <GridPane hgap="10.0" vgap="10.0" styleClass="card-pane">
+         <padding>
+            <Insets bottom="10.0" left="10.0" right="10.0" top="10.0"/>
+         </padding>
+         <children>
+            <HBox alignment="CENTER_LEFT" spacing="12.0" GridPane.columnIndex="0" GridPane.columnSpan="4" GridPane.rowIndex="0">
+               <children>
+                  <Label text="Manage Tagihan (Air &amp; Listrik)" styleClass="section-title"/>
+                  <Button text="Refresh Unit" onAction="#refreshUnitList" styleClass="btn-clear"/>
+               </children>
+            </HBox>
+
+            <Label text="Unit:" GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+            <ComboBox fx:id="unitComboBox" prefWidth="230.0" GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+
+            <Label text="Jenis Tagihan:" GridPane.columnIndex="2" GridPane.rowIndex="1"/>
+            <ComboBox fx:id="jenisComboBox" prefWidth="230.0" GridPane.columnIndex="3" GridPane.rowIndex="1"/>
+
+            <Label text="Periode:" GridPane.columnIndex="0" GridPane.rowIndex="2"/>
+            <TextField fx:id="periodeField" prefWidth="230.0" promptText="Contoh: September 2026" GridPane.columnIndex="1" GridPane.rowIndex="2"/>
+
+            <Label fx:id="tarifLabel" text="Harga per m³ (Rp):" GridPane.columnIndex="2" GridPane.rowIndex="2"/>
+            <TextField fx:id="tarifField" prefWidth="230.0" promptText="Contoh: 5000" GridPane.columnIndex="3" GridPane.rowIndex="2"/>
+
+            <Label text="Meter Awal:" GridPane.columnIndex="0" GridPane.rowIndex="3"/>
+            <TextField fx:id="meterAwalField" prefWidth="230.0" GridPane.columnIndex="1" GridPane.rowIndex="3"/>
+
+            <Label text="Meter Akhir:" GridPane.columnIndex="2" GridPane.rowIndex="3"/>
+            <TextField fx:id="meterAkhirField" prefWidth="230.0" GridPane.columnIndex="3" GridPane.rowIndex="3"/>
+
+            <HBox spacing="10.0" GridPane.columnIndex="1" GridPane.columnSpan="3" GridPane.rowIndex="4">
+               <children>
+                  <Button text="Submit" onAction="#handleSubmit" styleClass="btn-primary"/>
+                  <Button text="Update" onAction="#handleUpdate" styleClass="btn-warning"/>
+                  <Button text="Delete" onAction="#handleDelete" styleClass="btn-danger"/>
+                  <Button text="Clear" onAction="#handleClear" styleClass="btn-clear"/>
+               </children>
+            </HBox>
+         </children>
+      </GridPane>
+
+      <!-- 2. TableView Area -->
+      <TableView fx:id="tagihanTable" VBox.vgrow="ALWAYS">
+         <columns>
+            <TableColumn text="ID" prefWidth="45.0">
+               <cellValueFactory><PropertyValueFactory property="id"/></cellValueFactory>
+            </TableColumn>
+            <TableColumn fx:id="unitColumn" text="Unit" prefWidth="170.0"/>
+            <TableColumn text="Jenis" prefWidth="80.0">
+               <cellValueFactory><PropertyValueFactory property="jenis"/></cellValueFactory>
+            </TableColumn>
+            <TableColumn text="Periode" prefWidth="130.0">
+               <cellValueFactory><PropertyValueFactory property="periode"/></cellValueFactory>
+            </TableColumn>
+            <TableColumn text="Meter Awal" prefWidth="85.0">
+               <cellValueFactory><PropertyValueFactory property="meterAwal"/></cellValueFactory>
+            </TableColumn>
+            <TableColumn text="Meter Akhir" prefWidth="85.0">
+               <cellValueFactory><PropertyValueFactory property="meterAkhir"/></cellValueFactory>
+            </TableColumn>
+            <TableColumn text="Pemakaian" prefWidth="85.0">
+               <cellValueFactory><PropertyValueFactory property="pemakaian"/></cellValueFactory>
+            </TableColumn>
+            <TableColumn text="Total (Rp)" prefWidth="110.0">
+               <cellValueFactory><PropertyValueFactory property="jumlah"/></cellValueFactory>
+            </TableColumn>
+            <TableColumn fx:id="lainnyaColumn" text="Lainnya" prefWidth="150.0"/>
+         </columns>
+      </TableView>
+   </children>
+</VBox>

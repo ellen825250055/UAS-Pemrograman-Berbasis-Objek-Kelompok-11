@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Invoice Pembayaran Apartemen</title>
+    <style>
+        body { font-family: 'Segoe UI', Arial, sans-serif; margin: 30px; color: #1e293b; }
+        .header { display: flex; justify-content: space-between; border-bottom: 2px solid #2563eb; padding-bottom: 12px; }
+        .header h1 { margin: 0; color: #1e293b; font-size: 22px; }
+        .badge { background: #dbeafe; color: #1d4ed8; padding: 4px 10px; border-radius: 4px; font-weight: bold; }
+        .info-grid { display: flex; justify-content: space-between; margin-top: 20px; font-size: 13px; }
+        table { width: 100%; border-collapse: collapse; margin-top: 22px; font-size: 13px; }
+        th { background: #1e293b; color: white; padding: 10px; text-align: left; }
+        td { border-bottom: 1px solid #e2e8f0; padding: 9px 10px; }
+        .summary { width: 320px; margin-left: auto; margin-top: 20px; font-size: 13px; }
+        .summary td { border: none; padding: 5px 8px; }
+        .grand-total { font-weight: bold; font-size: 15px; background: #f1f5f9; }
+        .footer { margin-top: 40px; font-size: 12px; color: #64748b; text-align: center; border-top: 1px dashed #cbd5e1; padding-top: 12px; }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div>
+            <h1>APARTEMEN RESIDENCE HUB</h1>
+            <small>Bukti Tagihan &amp; Pembayaran Utilitas Unit</small>
+        </div>
+        <div style="text-align: right;">
+            <div class="badge">{{STATUS_BAYAR}}</div>
+            <p style="margin: 6px 0 0 0;"><strong>{{NO_INVOICE}}</strong></p>
+        </div>
+    </div>
+
+    <div class="info-grid">
+        <div>
+            <strong>Ditagihkan Kepada:</strong><br>
+            Nama Penghuni : {{NAMA_PENGHUNI}}<br>
+            No. Unit      : {{NO_UNIT}} ({{MENARA_LANTAI}})<br>
+            No. HP        : {{NO_HP}}
+        </div>
+        <div style="text-align: right;">
+            <strong>Detail Invoice:</strong><br>
+            Periode       : {{PERIODE}}<br>
+            Tgl Terbit    : {{TGL_TERBIT}}<br>
+            Jatuh Tempo   : {{TGL_JATUH_TEMPO}}<br>
+            Tgl Bayar     : {{TGL_BAYAR}} ({{METODE_BAYAR}})
+        </div>
+    </div>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Jenis Tagihan</th>
+                <th>Periode</th>
+                <th>Meter (Awal - Akhir)</th>
+                <th>Pemakaian</th>
+                <th style="text-align:right;">Tarif Satuan</th>
+                <th style="text-align:right;">Subtotal</th>
+            </tr>
+        </thead>
+        <tbody>
+            {{ITEM_ROWS}}
+        </tbody>
+    </table>
+
+    <table class="summary">
+        <tr>
+            <td>Total Tagihan</td>
+            <td style="text-align:right;">Rp {{TOTAL_TAGIHAN}}</td>
+        </tr>
+        <tr>
+            <td>Total Tunggakan</td>
+            <td style="text-align:right;">Rp {{TOTAL_TUNGGAKAN}}</td>
+        </tr>
+        <tr class="grand-total">
+            <td>Total Keseluruhan</td>
+            <td style="text-align:right;">Rp {{TOTAL_KESELURUHAN}}</td>
+        </tr>
+        <tr>
+            <td>Jumlah Dibayar</td>
+            <td style="text-align:right;"><strong>Rp {{JUMLAH_BAYAR}}</strong></td>
+        </tr>
+    </table>
+
+    <div class="footer">
+        Dokumen ini dicetak secara otomatis melalui Sistem Informasi Tagihan Apartemen.
+    </div>
+</body>
+</html>

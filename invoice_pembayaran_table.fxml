@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.control.cell.PropertyValueFactory?>
+<?import javafx.scene.layout.*?>
+
+<VBox spacing="12.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="main.java.controller.InvoicePembayaranTableController">
+    <padding><Insets top="12" right="15" bottom="12" left="15"/></padding>
+    <children>
+        <VBox spacing="10.0" styleClass="card-pane">
+            <HBox alignment="CENTER_LEFT" spacing="12.0">
+                <Label text="Manage Invoice Pembayaran" styleClass="section-title"/>
+                <Button text="Refresh Unit" onAction="#refreshUnitList"/>
+            </HBox>
+
+            <HBox spacing="20.0">
+                <GridPane hgap="10.0" vgap="8.0">
+                    <Label text="No Invoice:" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+                    <TextField fx:id="noInvoiceField" promptText="INV-2026-001" prefWidth="180" GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+
+                    <Label text="Unit:" GridPane.columnIndex="2" GridPane.rowIndex="0"/>
+                    <ComboBox fx:id="unitComboBox" prefWidth="190" GridPane.columnIndex="3" GridPane.rowIndex="0"/>
+
+                    <Label text="Tgl Terbit:" GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+                    <DatePicker fx:id="tanggalTerbitPicker" prefWidth="180" GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+
+                    <Label text="Jatuh Tempo:" GridPane.columnIndex="2" GridPane.rowIndex="1"/>
+                    <DatePicker fx:id="tanggalJatuhTempoPicker" prefWidth="190" GridPane.columnIndex="3" GridPane.rowIndex="1"/>
+
+                    <Label text="Periode:" GridPane.columnIndex="0" GridPane.rowIndex="2"/>
+                    <TextField fx:id="periodeField" promptText="September 2026" prefWidth="180" GridPane.columnIndex="1" GridPane.rowIndex="2"/>
+
+                    <Label text="Tunggakan (Rp):" GridPane.columnIndex="2" GridPane.rowIndex="2"/>
+                    <TextField fx:id="totalTunggakanField" prefWidth="190" GridPane.columnIndex="3" GridPane.rowIndex="2"/>
+
+                    <Label text="Tgl Bayar:" GridPane.columnIndex="0" GridPane.rowIndex="3"/>
+                    <DatePicker fx:id="tanggalPembayaranPicker" prefWidth="180" GridPane.columnIndex="1" GridPane.rowIndex="3"/>
+
+                    <Label text="Jml Bayar (Rp):" GridPane.columnIndex="2" GridPane.rowIndex="3"/>
+                    <TextField fx:id="jumlahPembayaranField" prefWidth="190" GridPane.columnIndex="3" GridPane.rowIndex="3"/>
+
+                    <Label text="Metode Bayar:" GridPane.columnIndex="0" GridPane.rowIndex="4"/>
+                    <ComboBox fx:id="metodePembayaranComboBox" prefWidth="180" GridPane.columnIndex="1" GridPane.rowIndex="4"/>
+
+                    <Label text="Status:" GridPane.columnIndex="2" GridPane.rowIndex="4"/>
+                    <ComboBox fx:id="statusPembayaranComboBox" prefWidth="190" GridPane.columnIndex="3" GridPane.rowIndex="4"/>
+                </GridPane>
+
+                <VBox spacing="6.0" prefWidth="310.0">
+                    <Label text="Pilih Daftar Tagihan Unit (Ctrl/Cmd + Klik):" style="-fx-font-weight: bold;"/>
+                    <ListView fx:id="tagihanListView" prefHeight="110.0"/>
+                    <HBox spacing="8.0">
+                        <Label text="Total Tagihan:"/>
+                        <Label fx:id="totalTagihanLabel" text="Rp 0" style="-fx-font-weight: bold;"/>
+                    </HBox>
+                    <HBox spacing="8.0">
+                        <Label text="Total Keseluruhan:"/>
+                        <Label fx:id="totalKeseluruhanLabel" text="Rp 0" style="-fx-font-weight: bold; -fx-text-fill: #2563eb;"/>
+                    </HBox>
+                </VBox>
+            </HBox>
+
+            <HBox spacing="10.0">
+                <Button text="Submit" onAction="#handleSubmit" styleClass="btn-primary"/>
+                <Button text="Update" onAction="#handleUpdate" styleClass="btn-warning"/>
+                <Button text="Delete" onAction="#handleDelete" styleClass="btn-danger"/>
+                <Button text="Cetak Invoice (HTML)" onAction="#handleCetakInvoice" styleClass="btn-success"/>
+                <Button text="Clear" onAction="#handleClear"/>
+            </HBox>
+        </VBox>
+
+        <TableView fx:id="invoiceTable" VBox.vgrow="ALWAYS">
+            <columns>
+                <TableColumn text="No Invoice" prefWidth="110">
+                    <cellValueFactory><PropertyValueFactory property="noInvoice"/></cellValueFactory>
+                </TableColumn>
+                <TableColumn fx:id="unitColumn" text="Unit" prefWidth="150"/>
+                <TableColumn text="Periode" prefWidth="115">
+                    <cellValueFactory><PropertyValueFactory property="periode"/></cellValueFactory>
+                </TableColumn>
+                <TableColumn fx:id="daftarTagihanColumn" text="Daftar Tagihan" prefWidth="200"/>
+                <TableColumn text="Total Keseluruhan" prefWidth="120">
+                    <cellValueFactory><PropertyValueFactory property="totalKeseluruhan"/></cellValueFactory>
+                </TableColumn>
+                <TableColumn text="Jml Bayar" prefWidth="110">
+                    <cellValueFactory><PropertyValueFactory property="jumlahPembayaran"/></cellValueFactory>
+                </TableColumn>
+                <TableColumn text="Status" prefWidth="95">
+                    <cellValueFactory><PropertyValueFactory property="statusPembayaran"/></cellValueFactory>
+                </TableColumn>
+            </columns>
+        </TableView>
+    </children>
+</VBox>
